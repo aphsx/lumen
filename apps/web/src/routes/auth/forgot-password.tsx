@@ -82,7 +82,7 @@ export function ForgotPasswordForm({ isCloud, submitted: initiallySubmitted = fa
 		setLoading(false);
 	}
 
-	const panel = <SalesPanel variant={isCloud ? "cloud" : "self-hosted"} source={source} />;
+	const panel = <SalesPanel variant={isCloud ? "cloud" : "self-hosted"} />;
 
 	if (submitted) {
 		return (

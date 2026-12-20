@@ -89,7 +89,7 @@ export function ResetPasswordForm({
 		}
 	}
 
-	const panel = <SalesPanel variant={isCloud ? "cloud" : "self-hosted"} source={source} />;
+	const panel = <SalesPanel variant={isCloud ? "cloud" : "self-hosted"} />;
 	const footer = <SalesFooterLinks source={source} />;
 
 	if (linkError || !token) {

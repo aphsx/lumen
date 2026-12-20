@@ -3,29 +3,17 @@
  *
  * Sign-in is the highest-intent page either deployment has, so it carries the
  * argument for the product rather than just a card on an empty background: what
- * Lumen does, which engines it reaches, and — for a self-hosted instance — that
- * a managed option exists.
+ * Lumen does and which engines it reaches.
  *
  * Demo and whitelabel deliberately never see this. A demo visitor has already
  * decided to look, and a whitelabel tenant is not ours to sell to.
  */
 
-import { IconCheck, IconCloud, IconEye } from "@tabler/icons-react";
+import { IconCheck } from "@tabler/icons-react";
 import { PLANS, platformTierMembers } from "@workspace/config/plans";
-import {
-	cloudPricingUrl,
-	cloudSignupUrl,
-	demoSiteUrl,
-	marketingUrl,
-	type ReferralSource,
-} from "@workspace/config/referrals";
-import { CUSTOMER_QUOTES } from "@workspace/ui/brand/customers";
-import { G2Stars } from "@workspace/ui/brand/g2-rating";
+import { cloudPricingUrl, marketingUrl, type ReferralSource } from "@workspace/config/referrals";
 import { ModelIcon } from "@workspace/ui/brand/model-icon";
-import { buttonVariants } from "@workspace/ui/components/button";
-import { cn } from "@workspace/ui/lib/utils";
 import type { ReactNode } from "react";
-import { RichMessage } from "@/components/rich-message";
 import { m } from "@/paraglide/messages";
 
 /** Everything Lumen reaches, named — the coverage claim is the product. */
@@ -107,7 +95,7 @@ const SELF_HOSTED_PITCH: Pitch = {
 
 type SalesPanelVariant = "cloud" | "self-hosted";
 
-export function SalesPanel({ variant, source }: { variant: SalesPanelVariant; source: ReferralSource }) {
+export function SalesPanel({ variant }: { variant: SalesPanelVariant }) {
 	const pitch = variant === "cloud" ? CLOUD_PITCH : SELF_HOSTED_PITCH;
 
 	return (
@@ -134,16 +122,7 @@ export function SalesPanel({ variant, source }: { variant: SalesPanelVariant; so
 				))}
 			</ul>
 
-			{/* After our own claims, not before: a customer backing them up reads as
-			    corroboration, where opening with it reads as decoration. */}
-			<Quote />
-
 			<EngineStrip />
-
-			<OfferCard
-				question={variant === "self-hosted" ? m.dont_want_to_self() : m.try_before_you_buy()}
-				offer={variant === "self-hosted" ? cloudOffer(source) : demoOffer(source)}
-			/>
 		</div>
 	);
 }
@@ -170,90 +149,6 @@ function EngineStrip() {
 	);
 }
 
-interface Offer {
-	label: string;
-	href: string;
-	icon: typeof IconEye;
-	/** Somewhere to look around rather than a conversion — worth keeping this page open for. */
-	newTab?: boolean;
-}
-
-const demoOffer = (source: ReferralSource): Offer => ({
-	label: m.view_live_demo(),
-	href: demoSiteUrl(source),
-	icon: IconEye,
-	newTab: true,
-});
-
-const cloudOffer = (source: ReferralSource): Offer => ({
-	label: m.try_lumen_cloud(),
-	href: cloudSignupUrl(source),
-	icon: IconCloud,
-});
-
-/**
- * The secondary ask, in whichever form the deployment calls for: a way to see
- * Lumen before signing up, or the managed option for someone already running it.
- *
- * One way out, not a menu. The question and its answer are a single exchange,
- * so they share a line — the question anchored left, the answer right — and
- * wrap together when the panel is too narrow to hold both.
- */
-function OfferCard({ question, offer, className = "" }: { question: string; offer: Offer; className?: string }) {
-	return (
-		<div
-			className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-lg border bg-card p-5 ${className}`}
-		>
-			<h3 className="text-sm font-semibold">{question}</h3>
-			<a
-				href={offer.href}
-				className={cn(
-					buttonVariants({ variant: "ghost", size: "sm" }),
-					"bg-accent text-accent-foreground hover:underline",
-				)}
-				{...(offer.newTab ? { target: "_blank", rel: "noopener" } : {})}
-			>
-				<offer.icon className="size-4" />
-				{offer.label}
-			</a>
-		</div>
-	);
-}
-
-function Quote() {
-	const quote = CUSTOMER_QUOTES.speakeasy;
-	return (
-		<figure className="rounded-lg border bg-card p-5">
-			<blockquote className="text-pretty text-sm font-medium leading-relaxed">“{quote.quote}”</blockquote>
-			<figcaption className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-				<RichMessage
-					message={m.quote_author}
-					inputs={{ author: quote.author }}
-					tags={{
-						author: (children) => <span className="font-semibold text-foreground">{children}</span>,
-						company: () => (
-							<a
-								href={quote.companyUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label={quote.company}
-								className="inline-flex items-center text-foreground transition-opacity hover:opacity-80"
-							>
-								{quote.mark}
-							</a>
-						),
-					}}
-				/>
-			</figcaption>
-		</figure>
-	);
-}
-
-/**
- * The bottom of the form column: where to read more on the left, and the G2
- * rating in the corner. The rating doesn't link out — this is the one page
- * where sending someone away costs a signup.
- */
 export function SalesFooterLinks({ source }: { source: ReferralSource }): ReactNode {
 	const linkClass = "hover:text-foreground";
 	return (
@@ -269,7 +164,6 @@ export function SalesFooterLinks({ source }: { source: ReferralSource }): ReactN
 					{m.github()}
 				</a>
 			</p>
-			<G2Stars />
 		</div>
 	);
 }

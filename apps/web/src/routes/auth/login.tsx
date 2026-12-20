@@ -273,7 +273,7 @@ export function EmailPasswordLogin({
 		<AuthSplitLayout
 			title={m.welcome_back()}
 			subtitle={isCloud ? m.check_in_on_your() : m.sign_in_to_your_lumen()}
-			pitch={<SalesPanel variant={isCloud ? "cloud" : "self-hosted"} source={source} />}
+			pitch={<SalesPanel variant={isCloud ? "cloud" : "self-hosted"} />}
 			footer={<SalesFooterLinks source={source} />}
 		>
 			{isCloud && (
