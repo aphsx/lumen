@@ -1,0 +1,41 @@
+{
+  "$schema": "./.hey-api/_config.schema.json",
+  "input": {
+    "path": "./packages/api-spec/src/openapi.json",
+    "declare": [
+      { "scheme": "BearerAuth", "startsWith": "lumen_" },
+      {
+        "include": {
+          "openapi": {
+            "operations": [
+              "GET /brands/{brandId}/opportunities",
+              "POST /tools/analyze"
+            ]
+          }
+        },
+        "timeout": 600000
+      }
+    ]
+  },
+  "targets": {
+    "typescript": {
+      "package": {
+        "name": "@lumenhq/sdk",
+        "destination": ["github", "npm"],
+        "repository": "https://github.com/lumenhq/lumen-sdk-typescript",
+        "homepage": "https://www.lumenhq.com"
+      }
+    },
+    "python": {
+      "package": {
+        "name": "lumen-sdk",
+        "destination": ["github", "pypi"],
+        "repository": "https://github.com/lumenhq/lumen-sdk-python",
+        "homepage": "https://www.lumenhq.com"
+      }
+    }
+  },
+  "plugins": [
+    { "name": "@hey-api/client", "baseURL": "https://app.lumenhq.com/api/v1" }
+  ]
+}

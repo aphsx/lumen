@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "lumen": {
+      "url": "https://app.lumenhq.com/api/mcp"
+    }
+  }
+}

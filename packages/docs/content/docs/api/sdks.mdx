@@ -1,0 +1,68 @@
+---
+title: SDKs
+description: Call the Lumen API from TypeScript or Python.
+updated: 2026-10-09
+---
+
+Lumen publishes typed clients for the [REST API](/docs/api), generated from the same OpenAPI spec the
+API serves, so a new endpoint reaches them without anyone writing it by hand.
+
+| Language | Package | Source |
+| --- | --- | --- |
+| TypeScript | [`@lumenhq/sdk`](https://www.npmjs.com/package/@lumenhq/sdk) | [lumenhq/lumen-sdk-typescript](https://github.com/lumenhq/lumen-sdk-typescript) |
+| Python | [`lumen-sdk`](https://pypi.org/project/lumen-sdk/) | [lumenhq/lumen-sdk-python](https://github.com/lumenhq/lumen-sdk-python) |
+
+Both read an [API key](/docs/api#authentication) from `LUMEN_API_KEY` and the address to call from
+`LUMEN_BASE_URL`. The base URL has no default you can rely on — every instance serves the API on its own
+address — so always set it. On cloud that is `https://app.lumenhq.com/api/v1`; a self-hosted instance
+uses its own `APP_URL` followed by `/api/v1`.
+
+```bash
+export LUMEN_API_KEY=lumen_...
+export LUMEN_BASE_URL=https://app.lumenhq.com/api/v1
+```
+
+Every deployment also shows both snippets at **Settings → API**, with its own base URL filled in.
+
+## TypeScript
+
+```bash
+npm install @lumenhq/sdk
+```
+
+```ts
+import { Lumen } from "@lumenhq/sdk";
+
+const lumen = new Lumen();
+
+for await (const brand of lumen.brands.list()) {
+  console.log(brand.name);
+}
+```
+
+Pass `apiKey` and `baseURL` to the constructor instead of setting the environment variables, for
+example to talk to two instances from one process. Node.js 20.19 or later is required.
+
+## Python
+
+```bash
+pip install lumen-sdk
+```
+
+```python
+from lumen_sdk import Lumen
+
+lumen = Lumen()
+
+for brand in lumen.brands.list():
+    print(brand.name)
+```
+
+`AsyncLumen` has the same calls for `asyncio`. Pass `api_key` and `base_url` to the constructor instead of
+setting the environment variables. Python 3.10 or later is required.
+
+## Versions
+
+Each SDK is versioned on its own, by what changed in the API rather than by Lumen's release number: a
+removed or changed endpoint is a major version, a new one a minor version. Each repository's README
+covers pagination, errors, retries, and timeouts in full.

@@ -1,0 +1,16 @@
+{
+  "name": "lumen",
+  "owner": {
+    "name": "Lumen"
+  },
+  "metadata": {
+    "description": "Official Lumen plugins for Cursor"
+  },
+  "plugins": [
+    {
+      "name": "lumen",
+      "source": "./plugins/lumen",
+      "description": "Track how ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews mention and cite your brand"
+    }
+  ]
+}
