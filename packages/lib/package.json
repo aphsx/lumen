@@ -64,7 +64,7 @@
 	},
 	"dependencies": {
 		"@ai-sdk/anthropic": "catalog:",
-		"@ai-sdk/google": "^4.0.139",
+		"@ai-sdk/google": "^4.0.143",
 		"@ai-sdk/openai": "catalog:",
 		"@anthropic-ai/sdk": "catalog:",
 		"@better-auth/api-key": "1.7.30",
@@ -82,7 +82,7 @@
 		"dataforseo-client": "catalog:",
 		"drizzle-orm": "catalog:",
 		"eld": "^2.1.1",
-		"got": "^16.3.1",
+		"got": "^16.3.2",
 		"jose": "6.3.1",
 		"linkedom": "catalog:",
 		"olostep": "catalog:",
@@ -94,7 +94,7 @@
 		"@types/pg": "catalog:",
 		"auth": "1.7.30",
 		"drizzle-kit": "^0.31.11",
-		"msw": "^3.0.10",
+		"msw": "^3.0.11",
 		"stripe": "catalog:",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
