@@ -9,9 +9,7 @@ abstract: >-
   answers.
 type: software
 authors:
-  - given-names: Jared
-    family-names: Rhizor
-    email: jared@lumenhq.com
+  - name: Lumen contributors
 repository-code: https://github.com/lumenhq/lumen
 url: https://www.lumenhq.com/
 license: MIT
